@@ -7,7 +7,20 @@
  * @package WordPress
  * @subpackage Twenty_Twenty_Five
  * @since Twenty Twenty-Five 1.0
+ *
  */
+
+ function disable_wp_frontend(){
+	if(is_admin() || strpos($_SERVER['REQUEST_URI'], '/wp-json/') === 0){
+		return;
+	}
+//redirect to another page
+	wp_redirect('http://localhost:3000', 301);
+	exit;
+ }
+
+ add_action('template_redirect', 'disable_wp_frontend');
+ 
 
 // Adds theme support for post formats.
 if ( ! function_exists( 'twentytwentyfive_post_format_setup' ) ) :
